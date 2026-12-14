@@ -185,10 +185,9 @@ html.tc header.solid{background:rgba(2,8,10,.95);backdrop-filter:none;-webkit-ba
 html.tc .actions .btn{backdrop-filter:none}
 html.tc .me img{filter:contrast(1.1) saturate(.95) brightness(.92)}
 html.tc .pick{transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .35s}
-html.tc #pix{left:auto;top:auto;right:12px;bottom:calc(60px + env(safe-area-inset-bottom));width:34px;height:40px;opacity:1;transform:none!important;z-index:30}
-html.tc #pix b{left:auto;right:40px;top:auto;bottom:4px;box-shadow:0 4px 14px rgba(0,0,0,.45);max-width:64vw;font-size:12px;padding:5px 10px;translate:0 6px;white-space:normal}
-html.tc #pix.say b{translate:0 0}
-html.tc #pix.hide{opacity:0}
+html.tc #pix{opacity:0;transition:opacity .35s;z-index:30;will-change:transform}
+html.tc #pix.on{opacity:1}
+html.tc #pix b{display:none}
 /* wipe in, like a cut transition */
 .wipe{clip-path:inset(0 0 100% 0);scale:1.06}
 .card,.tool{transition:clip-path .8s cubic-bezier(.76,0,.24,1),scale .8s,transform .18s}
@@ -453,7 +452,7 @@ function film(t){
   if(!heroOn||$("dlg").open||t-last<(touch?33:15))return;last=t;
   const w=stage.clientWidth,h=stage.clientHeight;
   if(t-M.moved>3500){M.x=w*(.4+.24*Math.sin(t/2300));M.y=h*(.42+.2*Math.cos(t/1700))}
-  M.sx+=(M.x-M.sx)*.07;M.sy+=(M.y-M.sy)*.07;
+  const k=1-Math.pow(.0005,Math.min(.05,(t-(film.p||t))/1000||.016));film.p=t;M.sx+=(M.x-M.sx)*k;M.sy+=(M.y-M.sy)*k;
   const mx=M.sx/w-.5,my=M.sy/h-.5;
   if(!touch){stage.style.setProperty("--x",M.sx+"px");stage.style.setProperty("--y",M.sy+"px");
   stage.style.setProperty("--mx",mx.toFixed(2))}
@@ -595,26 +594,18 @@ if(!touch&&!still){const p=$("pix"),bub=p.querySelector("b"),g=p.querySelector("
     wake()},{passive:true});
   addEventListener("pointerdown",()=>{set("laugh");setTimeout(()=>{if(face==="laugh"&&!sad)set("smile")},500);p.classList.add("tap");clearTimeout(t0);t0=setTimeout(()=>p.classList.remove("tap"),160)});
   document.documentElement.addEventListener("pointerleave",()=>{p.classList.remove("on","say");clearTimeout(idle)});
-  (function mv(){cx+=(tx-cx)*.35;cy+=(ty-cy)*.35;p.style.transform=`translate(${cx-3}px,${cy-2}px)`;requestAnimationFrame(mv)})()}
+  (function mv(){cx=tx;cy=ty;p.style.transform=`translate(${cx-3}px,${cy-2}px)`;requestAnimationFrame(mv)})()}
 
-/* الموبايل: غادة بكسل صغيرة في الركن، وجملها بتتغير مع القسم اللي بتنزلي عليه */
-if(touch&&!still){const p=$("pix"),bub=p.querySelector("b"),g=p.querySelector("canvas").getContext("2d"),F={smile:PX.frame("smile"),laugh:PX.frame("laugh"),wow:PX.frame("wow"),sad:PX.frame("sad")};
-  let face="",hold=0,idle=0,sad=false,lastSay=0,t0=0;
+/* الموبايل: غادة بكسل بتمشي مع صباعك زي الماوس بالظبط، من غير جمل */
+if(touch&&!still){const p=$("pix"),g=p.querySelector("canvas").getContext("2d"),F={smile:PX.frame("smile"),laugh:PX.frame("laugh"),wow:PX.frame("wow")};
+  let face="",tx=0,ty=0,gone=0,back=0,q=0;
   const set=k=>{if(k===face)return;face=k;g.clearRect(0,0,52,60);g.drawImage(F[k],0,0)};set("smile");
-  const say=(k,ms,f)=>{if(f)set(f);bub.textContent=T[L][k];p.classList.add("say");lastSay=performance.now();clearTimeout(hold);hold=setTimeout(()=>{p.classList.remove("say");if(!sad)set("smile")},ms)};
-  const wake=()=>{clearTimeout(idle);if(sad){sad=false;say("sBack",1800,"laugh")}idle=setTimeout(()=>{sad=true;say("sIdle",4200,"sad")},9000)};
-  const SPOTS=[["#flow","sFlow","smile"],[".filters","sFilter","smile"],[".grid","sPlay","wow"],["#beat","sViews","wow"],[".tools","sTool","smile"],[".revs","sRev","laugh"],[".brands","sBrand","laugh"],["#send","sSend","laugh"]];
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||$("dlg").open||$("opening"))return;const r=SPOTS.find(x=>e.target.matches(x[0]));
-    if(r&&performance.now()-lastSay>3500){say(r[1],2800,r[2]);io.unobserve(e.target)}}),{threshold:.45});
-  SPOTS.forEach(r=>document.querySelectorAll(r[0]).forEach(el=>io.observe(el)));
-  const TAPS=[[".scr,.pick,.card","sPlay","wow"],["#waFoot,a[href*='wa.me']","sWa","laugh"],["a[href*='instagram']","sIg","wow"],["a[href*='linkedin']","sLi","smile"],["#copy","sCopy","laugh"],["#lang","sLang","smile"],[".btn","sBtn","laugh"],[".rev","sRev","laugh"]];
-  addEventListener("pointerdown",e=>{wake();if($("dlg").open||$("zoom").open)return;const t=e.target;
-    for(const r of TAPS){if(t.closest?.(r[0])){say(r[1],2200,r[2]);break}}
-    p.classList.add("tap");clearTimeout(t0);t0=setTimeout(()=>p.classList.remove("tap"),160)},{passive:true});
-  addEventListener("scroll",rs(wake),{passive:true});
-  p.classList.add("on");p.classList.add("hide");
-  const show=()=>{p.classList.remove("hide");setTimeout(()=>say("sName",2600,"laugh"),500);wake()};
-  const oi=setInterval(()=>{if(!$("opening")){clearInterval(oi);show()}},200)}
+  const draw=()=>{q=0;p.style.transform=`translate(${tx-5}px,${ty-44}px)`};
+  const at=e=>{const t=e.touches&&e.touches[0];if(!t)return;tx=t.clientX;ty=t.clientY;if(!q){q=1;requestAnimationFrame(draw)}};
+  addEventListener("touchstart",e=>{if($("dlg").open||$("zoom").open||$("opening"))return;at(e);clearTimeout(gone);p.classList.add("on");set("laugh");clearTimeout(back);back=setTimeout(()=>set("smile"),450)},{passive:true});
+  addEventListener("touchmove",e=>{if($("dlg").open||$("opening"))return;at(e);p.classList.add("on");set("wow")},{passive:true});
+  const end=()=>{set("smile");clearTimeout(gone);gone=setTimeout(()=>p.classList.remove("on"),1100)};
+  addEventListener("touchend",end,{passive:true});addEventListener("touchcancel",end,{passive:true})}
 
 /* عدّاد بداية الفيلم 3-2-1 */
 let opened=false;
