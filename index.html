@@ -179,7 +179,16 @@ body::after{content:"";position:fixed;inset:0;z-index:12;pointer-events:none;box
 #pix.on{opacity:1}#pix.tap canvas{scale:.82}
 html.nc:not(:has(dialog[open])) *{cursor:none!important}
 html:has(dialog[open]) #pix{display:none}
-@media(pointer:coarse){#pix{display:none}}
+html.tc #fx{display:none}
+html.tc .grain{display:none}
+html.tc header.solid{background:rgba(2,8,10,.95);backdrop-filter:none;-webkit-backdrop-filter:none}
+html.tc .actions .btn{backdrop-filter:none}
+html.tc .me img{filter:contrast(1.1) saturate(.95) brightness(.92)}
+html.tc .pick{transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .35s}
+html.tc #pix{left:auto;top:auto;right:12px;bottom:calc(60px + env(safe-area-inset-bottom));width:34px;height:40px;opacity:1;transform:none!important;z-index:30}
+html.tc #pix b{left:auto;right:40px;top:auto;bottom:4px;box-shadow:0 4px 14px rgba(0,0,0,.45);max-width:64vw;font-size:12px;padding:5px 10px;translate:0 6px;white-space:normal}
+html.tc #pix.say b{translate:0 0}
+html.tc #pix.hide{opacity:0}
 /* wipe in, like a cut transition */
 .wipe{clip-path:inset(0 0 100% 0);scale:1.06}
 .card,.tool{transition:clip-path .8s cubic-bezier(.76,0,.24,1),scale .8s,transform .18s}
@@ -404,19 +413,20 @@ function scrub(){
   const fr=Math.round(max>0?Math.min(1,scrollY/max)*60*25:0),p=n=>String(n).padStart(2,"0");
   $("tc").textContent=`${p(Math.floor(fr/1500))}:${p(Math.floor(fr/25)%60)}:${p(fr%25)}`;
 }
-addEventListener("scroll",scrub,{passive:true});addEventListener("resize",scrub);
+const touch=matchMedia("(pointer:coarse)").matches||innerWidth<700;if(touch)document.documentElement.classList.add("tc");
+const rs=f=>{let q=0;return()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;f()})}};
+addEventListener("scroll",rs(scrub),{passive:true});addEventListener("resize",scrub);
 
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const find=id=>W.find(w=>w[0]===id);
-const touch=matchMedia("(pointer:coarse)").matches;
 const openFrom=(w,pool)=>{list=pool;show(w)};
 const clamp=v=>Math.max(0,Math.min(1,v));
-const vid=id=>{const v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.preload="metadata";v.poster=`img/${id}.jpg`;v.src=`videos/${id}-loop.mp4`;return v};
+const vid=id=>{const v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.preload=touch?"none":"metadata";v.poster=`img/${id}.jpg`;v.src=`videos/${id}-loop.mp4`;return v};
 
 /* ===== المشهد الأول: حائط شاشات حوالين غادة ===== */
 const wallIds=Array.from({length:27},(_,i)=>W[(i*5)%W.length][0]);
-const WALLVID=new Set([2*3+1,6*3+1,3*3+0,1*3+1,4*3+2]);
-wallIds.forEach((id,i)=>{const c=Math.floor(i/3),r=i%3,b=document.createElement("button");b.type="button";b.className="scr";b.dataset.id=id;
+const WALLVID=new Set(touch?[3*3+0,4*3+2]:[2*3+1,6*3+1,3*3+0,1*3+1,4*3+2]);
+wallIds.forEach((id,i)=>{const c=Math.floor(i/3),r=i%3;if(touch&&(c<2||c>6))return;const b=document.createElement("button");b.type="button";b.className="scr";b.dataset.id=id;
   b.style.setProperty("--a",(c-4)*-15+"deg");b.style.setProperty("--ty",((r-1)*432+(c%2?110:-40))+"px");
   if(c<2||c>6)b.tabIndex=-1;
   if(WALLVID.has(i))b.append(vid(id));else b.innerHTML=`<img src="img/${id}.jpg" alt="">`;
@@ -424,7 +434,7 @@ wallIds.forEach((id,i)=>{const c=Math.floor(i/3),r=i%3,b=document.createElement(
 
 const stage=$("stage"),dust=$("dust"),dg=dust.getContext("2d");
 const M={x:innerWidth*.35,y:innerHeight*.42,sx:innerWidth*.35,sy:innerHeight*.42,moved:0};
-const bits=Array.from({length:innerWidth<700?45:110},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,v:Math.random()*.0006+.00015,dx:0,dy:0}));
+const bits=Array.from({length:touch?22:110},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,v:Math.random()*.0006+.00015,dx:0,dy:0}));
 let heroOn=true,P=0;
 stage.addEventListener("pointermove",e=>{const r=stage.getBoundingClientRect();M.x=e.clientX-r.left;M.y=e.clientY-r.top;M.moved=performance.now();
   const n=$("name").getBoundingClientRect();$("name").style.setProperty("--nx",(e.clientX-n.left)+"px");$("name").style.setProperty("--ny",(e.clientY-n.top)+"px");
@@ -440,13 +450,13 @@ function hero(){
 let last=0;
 function film(t){
   requestAnimationFrame(film);
-  if(!heroOn||$("dlg").open||t-last<15)return;last=t;
+  if(!heroOn||$("dlg").open||t-last<(touch?33:15))return;last=t;
   const w=stage.clientWidth,h=stage.clientHeight;
   if(t-M.moved>3500){M.x=w*(.4+.24*Math.sin(t/2300));M.y=h*(.42+.2*Math.cos(t/1700))}
   M.sx+=(M.x-M.sx)*.07;M.sy+=(M.y-M.sy)*.07;
   const mx=M.sx/w-.5,my=M.sy/h-.5;
-  stage.style.setProperty("--x",M.sx+"px");stage.style.setProperty("--y",M.sy+"px");
-  stage.style.setProperty("--mx",mx.toFixed(2));
+  if(!touch){stage.style.setProperty("--x",M.sx+"px");stage.style.setProperty("--y",M.sy+"px");
+  stage.style.setProperty("--mx",mx.toFixed(2))}
   M.px=mx*-34;
   const fit=Math.max(.62,Math.min(1.1,w/1300));
   $("wall").style.transform=`translateZ(${P*420}px) scale(${fit}) rotateX(${my*8}deg) rotateY(${mx*-30+Math.sin(t/5200)*7+P*34}deg)`;
@@ -460,7 +470,7 @@ function film(t){
 }
 const wallVids=[...document.querySelectorAll(".scr video")];
 new IntersectionObserver(([e])=>{heroOn=e.isIntersecting;wallVids.forEach(v=>heroOn&&!still?v.play().catch(()=>{}):v.pause());}).observe($("intro"));
-addEventListener("scroll",()=>{$("head").classList.toggle("solid",scrollY>$("intro").offsetHeight-80)},{passive:true});
+addEventListener("scroll",rs(()=>{$("head").classList.toggle("solid",scrollY>$("intro").offsetHeight-80)}),{passive:true});
 
 /* ===== تتشاف مرتين ===== */
 const PICKS=["n8","n1","n7","v-clinic","n5","n9","n10","n4","n6"].map(find);
@@ -504,7 +514,7 @@ document.querySelectorAll(".card").forEach(el=>tilt(el,18));
 /* الكروت تشتغل لوحدها بدون صوت وهي ظاهرة فقط */
 const seen=new Set();
 if(!still){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector("video");if(!v)return;
-  if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;seen.add(v);if(!$("dlg").open)v.play().catch(()=>{})}else{seen.delete(v);v.pause()}}),{threshold:.35});
+  if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;seen.add(v);if(touch&&seen.size>4){const o=seen.values().next().value;seen.delete(o);o.pause()}if(!$("dlg").open)v.play().catch(()=>{})}else{seen.delete(v);v.pause()}}),{threshold:.35});
   document.querySelectorAll(".card").forEach(c=>io.observe(c))}
 document.querySelectorAll(".mag").forEach(el=>{el.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||still)return;const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.4}px) scale(1.05)`});
   el.addEventListener("pointerleave",()=>el.style.transform="")});
@@ -522,7 +532,7 @@ function light(){
   const w=el.children,n=Math.round(Math.max(0,Math.min(1,k))*w.length);
   for(let i=0;i<w.length;i++)w[i].classList.toggle("lit",i<n);
 }
-addEventListener("scroll",light,{passive:true});
+addEventListener("scroll",rs(light),{passive:true});
 
 function render(){
   const d=document.documentElement;d.lang=L;d.dir=L==="ar"?"rtl":"ltr";
@@ -551,7 +561,7 @@ if(!still){$("views").textContent="+0";let ran=false;
 
 /* قصاصات احتفال تطير عند الضغط */
 const fxc=$("fx"),cf_fg=fxc.getContext("2d"),conf=[];let cf_fOn=false,dpr=Math.min(devicePixelRatio||1,2);
-const cf_fit=()=>{fxc.width=innerWidth*dpr;fxc.height=innerHeight*dpr;cf_fg.setTransform(dpr,0,0,dpr,0,0)};cf_fit();addEventListener("resize",cf_fit);
+const cf_fit=()=>{if(touch)return;fxc.width=innerWidth*dpr;fxc.height=innerHeight*dpr;cf_fg.setTransform(dpr,0,0,dpr,0,0)};cf_fit();addEventListener("resize",cf_fit);
 const cf_COL=["#f2b95f","#4fc9bb","#e0244f","#fff6e6","#f7d9a8"];
 let cf_SPR=null;
 function cf_burst(x,y,n,pw){if(still)return;cf_SPR=cf_SPR||PX.items();
@@ -566,7 +576,7 @@ function cf_tick(){cf_fg.clearRect(0,0,innerWidth,innerHeight);
     else{cf_fg.fillStyle=b.c;cf_fg.fillRect(-b.w/2,-b.h/2,b.w,b.h)}
     cf_fg.restore()}
   if(conf.length)requestAnimationFrame(cf_tick);else cf_fOn=false}
-addEventListener("pointerdown",e=>{if($("dlg").open||$("zoom").open)return;lastDown=performance.now();
+if(!touch)addEventListener("pointerdown",e=>{if($("dlg").open||$("zoom").open)return;lastDown=performance.now();
   const big=e.target.closest?.("#send,.btn.red,.card,.pick,.scr");cf_burst(e.clientX,e.clientY,big?46:22,big?1.25:1)});
 
 /* الماوس: غادة بكسل صغيرة بحجم المؤشر، وبتعلّق حسب اللي واقف عليه */
@@ -587,6 +597,25 @@ if(!touch&&!still){const p=$("pix"),bub=p.querySelector("b"),g=p.querySelector("
   document.documentElement.addEventListener("pointerleave",()=>{p.classList.remove("on","say");clearTimeout(idle)});
   (function mv(){cx+=(tx-cx)*.35;cy+=(ty-cy)*.35;p.style.transform=`translate(${cx-3}px,${cy-2}px)`;requestAnimationFrame(mv)})()}
 
+/* الموبايل: غادة بكسل صغيرة في الركن، وجملها بتتغير مع القسم اللي بتنزلي عليه */
+if(touch&&!still){const p=$("pix"),bub=p.querySelector("b"),g=p.querySelector("canvas").getContext("2d"),F={smile:PX.frame("smile"),laugh:PX.frame("laugh"),wow:PX.frame("wow"),sad:PX.frame("sad")};
+  let face="",hold=0,idle=0,sad=false,lastSay=0,t0=0;
+  const set=k=>{if(k===face)return;face=k;g.clearRect(0,0,52,60);g.drawImage(F[k],0,0)};set("smile");
+  const say=(k,ms,f)=>{if(f)set(f);bub.textContent=T[L][k];p.classList.add("say");lastSay=performance.now();clearTimeout(hold);hold=setTimeout(()=>{p.classList.remove("say");if(!sad)set("smile")},ms)};
+  const wake=()=>{clearTimeout(idle);if(sad){sad=false;say("sBack",1800,"laugh")}idle=setTimeout(()=>{sad=true;say("sIdle",4200,"sad")},9000)};
+  const SPOTS=[["#flow","sFlow","smile"],[".filters","sFilter","smile"],[".grid","sPlay","wow"],["#beat","sViews","wow"],[".tools","sTool","smile"],[".revs","sRev","laugh"],[".brands","sBrand","laugh"],["#send","sSend","laugh"]];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||$("dlg").open||$("opening"))return;const r=SPOTS.find(x=>e.target.matches(x[0]));
+    if(r&&performance.now()-lastSay>3500){say(r[1],2800,r[2]);io.unobserve(e.target)}}),{threshold:.45});
+  SPOTS.forEach(r=>document.querySelectorAll(r[0]).forEach(el=>io.observe(el)));
+  const TAPS=[[".scr,.pick,.card","sPlay","wow"],["#waFoot,a[href*='wa.me']","sWa","laugh"],["a[href*='instagram']","sIg","wow"],["a[href*='linkedin']","sLi","smile"],["#copy","sCopy","laugh"],["#lang","sLang","smile"],[".btn","sBtn","laugh"],[".rev","sRev","laugh"]];
+  addEventListener("pointerdown",e=>{wake();if($("dlg").open||$("zoom").open)return;const t=e.target;
+    for(const r of TAPS){if(t.closest?.(r[0])){say(r[1],2200,r[2]);break}}
+    p.classList.add("tap");clearTimeout(t0);t0=setTimeout(()=>p.classList.remove("tap"),160)},{passive:true});
+  addEventListener("scroll",rs(wake),{passive:true});
+  p.classList.add("on");p.classList.add("hide");
+  const show=()=>{p.classList.remove("hide");setTimeout(()=>say("sName",2600,"laugh"),500);wake()};
+  const oi=setInterval(()=>{if(!$("opening")){clearInterval(oi);show()}},200)}
+
 /* عدّاد بداية الفيلم 3-2-1 */
 let opened=false;
 function openUp(){if(opened)return;opened=true;const o=$("opening");if(!o)return;o.classList.add("out");$("intro").style.setProperty("--d","0.1s");restart();setTimeout(()=>o.remove(),500)}
@@ -598,7 +627,7 @@ if(still){$("opening").remove()}else{
   const hidden=new Set([...document.querySelectorAll(".card,.tool")].filter(el=>el.getBoundingClientRect().top>innerHeight));
   hidden.forEach(el=>el.classList.add("wipe"));
   const reveal=()=>{let i=0;hidden.forEach(el=>{if(!el.hidden&&el.getBoundingClientRect().top<innerHeight-40){hidden.delete(el);setTimeout(()=>el.classList.remove("wipe"),i++%5*90)}})};
-  addEventListener("scroll",reveal,{passive:true});$("filters").addEventListener("click",()=>setTimeout(reveal,50));
+  addEventListener("scroll",rs(reveal),{passive:true});$("filters").addEventListener("click",()=>setTimeout(reveal,50));
   const pop=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{if(e.isIntersecting){pop.unobserve(e.target);setTimeout(()=>e.target.classList.remove("pre"),i++*110)}})},{threshold:.15});
   document.querySelectorAll(".rev").forEach(r=>{r.classList.add("pre");pop.observe(r)});
   requestAnimationFrame(film);
