@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>غادة نسيم | فيديو إيديتور</title>
+<meta name="description" content="بورتفوليو غادة نسيم، مونتاج ريلز وإعلانات للسياحة والطيران والمنتجات والمحتوى الحواري.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800;900&display=swap">
+<style>
+:root{--night:#02080a;--petrol:#06181c;--teal:#0b464d;--aqua:#4fc9bb;--amber:#dca25c;--ivory:#eee7dc;--lip:#98102f;--mut:#8fa9a8;--line:rgba(143,205,196,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--night);color:var(--ivory);font-family:Alexandria,system-ui,sans-serif;font-weight:300;line-height:1.75;padding-bottom:calc(64px + env(safe-area-inset-bottom));overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+header{position:fixed;inset:env(safe-area-inset-top) 0 auto;z-index:20;transition:background .3s}
+header.solid{background:rgba(2,8,10,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+header .wrap{display:flex;align-items:center;gap:22px;height:66px}
+.brand{font-weight:800;text-decoration:none;margin-inline-end:auto;direction:ltr;font-size:17px}
+nav{display:flex;gap:22px;font-size:14px}
+nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ivory)}
+.lang{background:none;border:1px solid var(--line);border-radius:40px;padding:3px 14px;font-size:13px;cursor:pointer}
+@media(max-width:640px){nav{display:none}}
+
+.hero{position:relative;height:100svh}
+.stage{-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent);position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:radial-gradient(60% 60% at 30% 45%,rgba(11,70,77,.55),transparent 75%),var(--night);--x:35%;--y:40%;--mx:0;--my:0}
+.space{position:absolute;inset:0;perspective:1000px;pointer-events:none}
+.wall{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;pointer-events:none}
+.scr{position:absolute;width:228px;height:405px;left:-114px;top:-202px;border:0;padding:0;border-radius:14px;overflow:hidden;background:var(--petrol);cursor:pointer;pointer-events:auto;transform:rotateY(var(--a)) translate3d(0,var(--ty),calc(-1000px + var(--pop,0px)));transition:transform .45s cubic-bezier(.16,1,.3,1),filter .35s;filter:brightness(.62) saturate(.75)}
+.scr:hover,.scr:focus-visible{--pop:150px;filter:brightness(1.15) saturate(1.1)}
+.scr img,.scr video{width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 290px at var(--x) var(--y),transparent 0,rgba(2,8,10,.5) 70%,rgba(2,8,10,.66) 100%),linear-gradient(270deg,rgba(2,8,10,.94) 14%,rgba(2,8,10,.62) 40%,transparent 62%),linear-gradient(0deg,var(--night) 2%,transparent 28%),linear-gradient(180deg,rgba(2,8,10,.7),transparent 22%)}
+html[dir=ltr] .shade{background:radial-gradient(circle 290px at var(--x) var(--y),transparent 0,rgba(2,8,10,.5) 70%,rgba(2,8,10,.66) 100%),linear-gradient(90deg,rgba(2,8,10,.94) 14%,rgba(2,8,10,.62) 40%,transparent 62%),linear-gradient(0deg,var(--night) 2%,transparent 28%),linear-gradient(180deg,rgba(2,8,10,.7),transparent 22%)}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 220px at var(--x) var(--y),rgba(220,162,92,.16),transparent 70%),linear-gradient(transparent calc(var(--y) - 1px),rgba(120,230,220,.22) var(--y),transparent calc(var(--y) + 2px));-webkit-mask:linear-gradient(90deg,transparent,#000 30% 70%,transparent);mask:linear-gradient(90deg,transparent,#000 30% 70%,transparent);mix-blend-mode:screen}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.me{position:absolute;bottom:0;inset-inline-end:7vw;height:93%;aspect-ratio:960/1500;pointer-events:none;z-index:2;transform-origin:50% 80%}
+.me img{width:100%;height:100%;object-fit:cover;filter:drop-shadow(calc(var(--mx)*-26px - 7px) -3px 16px rgba(220,162,92,.6)) drop-shadow(calc(var(--mx)*-20px + 10px) 4px 22px rgba(79,201,187,.5)) contrast(1.1) saturate(.95) brightness(.92);-webkit-mask:linear-gradient(#000 78%,transparent 99%);mask:linear-gradient(#000 78%,transparent 99%)}
+.leadin{position:absolute;z-index:4;inset-inline-start:max(20px,calc((100% - 1180px)/2));top:50%;translate:0 -46%;width:min(620px,calc(100% - 40px));pointer-events:none}
+.name{display:block;font-weight:900;font-size:clamp(52px,8.4vw,128px);line-height:1.35;white-space:nowrap;color:transparent;background:radial-gradient(circle 190px at var(--nx,70%) var(--ny,50%),#fff,transparent 75%),linear-gradient(185deg,#fff4e2 20%,#dca25c 55%,#4fc9bb 90%);-webkit-background-clip:text;background-clip:text;pointer-events:auto;width:max-content;padding-inline:.16em;margin-inline:-.16em;animation:focus 1.3s var(--d) cubic-bezier(.16,1,.3,1) both}
+@keyframes focus{from{opacity:0;filter:blur(24px);scale:1.25}}
+h1{font-weight:600;font-size:clamp(21px,2.5vw,34px);line-height:1.8;max-width:17em}
+h1 span{display:inline-block;pointer-events:auto;cursor:default;transition:translate .25s,color .25s,text-shadow .25s;animation:rise .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--d) + .25s + var(--i)*.07s)}
+h1 span:hover{translate:0 -8px;color:var(--amber);text-shadow:0 0 28px rgba(220,162,92,.8)}
+@keyframes rise{from{opacity:0;translate:0 28px;filter:blur(10px)}}
+.leadin p{color:#a9c2c1;max-width:44ch;margin-top:10px;font-size:15.5px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.actions .btn{pointer-events:auto;padding:14px 30px;backdrop-filter:blur(6px)}
+.mag{transition:transform .2s,filter .2s,border-color .2s}
+.hero{--d:2s}
+.beat{position:relative;display:grid;justify-items:center;text-align:center;padding:100px 20px 30px;background:radial-gradient(55% 80% at 50% 55%,rgba(152,16,47,.17),transparent 75%)}
+.beat bdi{direction:ltr;font-weight:900;font-size:clamp(46px,11.5vw,170px);line-height:1.15;font-variant-numeric:tabular-nums;color:transparent;background:linear-gradient(180deg,#fff4e2 20%,#dca25c 60%,#98102f);-webkit-background-clip:text;background-clip:text;padding-inline:.05em}
+.beat strong{font-weight:800;font-size:clamp(20px,3.2vw,42px);line-height:1.7}
+.beat p{color:#b4cccb;font-size:clamp(15px,1.7vw,21px);max-width:34em;margin-top:12px}
+.me::before{content:"GHADA";position:absolute;left:50%;top:12%;translate:-50% 0;font-weight:900;font-size:17vh;line-height:1;letter-spacing:.06em;-webkit-text-stroke:1.5px rgba(79,201,187,.32);color:transparent;z-index:-1;white-space:nowrap}
+.me::after{content:"● REC";position:absolute;top:7%;inset-inline-start:2%;font-size:13px;font-weight:700;letter-spacing:.12em;color:#ff4d6d;direction:ltr;animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+@media(max-width:820px){
+.me{height:62%;bottom:26%;inset-inline-end:50%;translate:-50% 0}html[dir=rtl] .me{translate:-50% 0}html[dir=ltr] .me{translate:50% 0}
+.shade,html[dir=ltr] .shade{background:radial-gradient(circle 190px at var(--x) var(--y),transparent,rgba(2,8,10,.55) 80%),linear-gradient(0deg,var(--night) 24%,rgba(2,8,10,.8) 42%,transparent 62%),linear-gradient(180deg,rgba(2,8,10,.75),transparent 20%)}
+.leadin{top:auto;bottom:92px;translate:none;text-align:center}.name{margin-inline:auto;font-size:clamp(50px,15.5vw,96px)}h1{margin-inline:auto;font-size:19px;line-height:1.75}.leadin p{display:none}.actions{justify-content:center;margin-top:16px;gap:8px}.actions .btn{padding:11px 20px}.cue{bottom:56px;font-size:11px}.cue::after{height:16px;margin-top:2px}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;padding:12px 24px;text-decoration:none;font-weight:600;font-size:15px;background:transparent;cursor:pointer}
+.btn:hover{border-color:var(--aqua)}
+.btn.red{background:var(--lip);border-color:var(--lip)}.btn.red:hover{filter:brightness(1.12)}
+
+.clients{border-block:1px solid var(--line);background:linear-gradient(90deg,#03100f,var(--petrol),#03100f)}
+.clients .wrap{padding-block:34px;display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:center}
+.clients p{color:var(--mut);font-size:14px}
+.brands{display:flex;flex-wrap:wrap;gap:8px 34px;font-weight:800;font-size:clamp(18px,2.3vw,27px);direction:ltr;justify-content:flex-end}
+
+section.block{padding-top:84px}
+h2{font-weight:900;font-size:clamp(28px,4vw,46px);line-height:1.35}
+.lead{color:var(--mut);max-width:60ch;margin-top:8px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-block:26px 18px;scrollbar-width:none}
+.filters button{flex:none;background:none;border:1px solid var(--line);border-radius:40px;padding:6px 18px;cursor:pointer;font-size:14px}
+.filters button[aria-pressed=true]{background:var(--amber);color:var(--night);border-color:var(--amber);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.card{position:relative;aspect-ratio:9/16;border:0;padding:0;border-radius:14px;overflow:hidden;background:var(--petrol);cursor:pointer;text-align:start}
+.card[hidden]{display:none}
+.card img,.card video{width:100%;height:100%;object-fit:cover;transition:scale .4s}
+.card:hover img{scale:1.05}
+.card span{position:absolute;inset:auto 0 0;padding:40px 12px 12px;background:linear-gradient(transparent,rgba(2,18,21,.94));font-size:13px;font-weight:600;line-height:1.5}
+.card.has::after{content:"▶";position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:var(--lip);display:grid;place-items:center;font-size:12px;direction:ltr}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:9px}.card span{font-size:11.5px}}
+
+dialog{margin:auto;border:1px solid var(--line);border-radius:20px;background:var(--petrol);color:var(--ivory);width:min(760px,94vw);max-height:92vh;max-height:92dvh;padding:18px;overflow:auto}
+dialog::backdrop{background:rgba(0,10,12,.88)}
+.view{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.screen{height:min(74vh,600px);aspect-ratio:9/16;background:#000;border-radius:14px;overflow:hidden}
+.screen img,.screen video{width:100%;height:100%;object-fit:contain}
+.info h3{font-size:24px;font-weight:800;line-height:1.5}
+.info p{color:var(--mut);font-size:14px;margin-block:6px 20px}
+.info .btn{width:100%}
+.row{display:flex;gap:10px;margin-top:10px}.row .btn{flex:1;padding-inline:8px}
+.close{display:block;margin-inline-start:auto;background:none;border:0;cursor:pointer;font-size:28px;line-height:1;padding:0 6px 8px}
+@media(max-width:640px){.view{grid-template-columns:1fr;gap:14px}.screen{height:52vh;justify-self:center}}
+
+.builder{margin-top:28px;border:1px solid var(--line);border-radius:22px;background:var(--petrol);padding:28px}
+fieldset{border:0;margin-bottom:22px}legend{font-weight:600;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{cursor:pointer}
+.opts input{position:absolute;opacity:0}
+.opts span{display:block;border:1px solid var(--line);border-radius:10px;padding:8px 16px;font-size:14px}
+.opts input:checked+span{background:var(--ivory);color:var(--night);font-weight:600}
+.opts input:focus-visible+span{outline:2px solid var(--aqua);outline-offset:2px}
+.count{display:flex;align-items:center;gap:16px}
+.count input{width:min(420px,100%);accent-color:var(--lip)}
+.count output{font-weight:900;font-size:30px;min-width:2ch}
+.tl{direction:ltr;background:var(--night);border-radius:12px;padding:12px;display:grid;gap:7px;margin-bottom:22px}
+.track{display:flex;gap:3px;height:34px}
+.track i{flex:1;min-width:0;border-radius:5px;background:linear-gradient(180deg,#e4b271,#9c6a30);animation:drop .25s both}
+.track.a i{height:14px;background:var(--teal)}
+.track.a{height:14px}
+@keyframes drop{from{opacity:0;translate:0 -10px}}
+
+footer{padding-block:96px 40px}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}
+.contact{display:grid;gap:12px}
+.contact a{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-block:12px;text-decoration:none}
+.contact a:hover{color:var(--aqua)}
+.ic{width:28px;height:28px;flex:none;margin-inline-end:12px}
+.contact a span{margin-inline-end:auto}
+.contact bdi{font-weight:600;direction:ltr}
+.copy{background:none;border:0;color:var(--mut);cursor:pointer;font-size:13px;justify-self:start;text-decoration:underline}
+@media(max-width:820px){.clients .wrap,footer .wrap{grid-template-columns:1fr;gap:34px}.brands{justify-content:flex-start}.builder{padding:18px}}
+
+.scrub{position:fixed;inset:auto 0 0;z-index:15;direction:ltr;background:#010405;border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;gap:14px;align-items:center}
+.scrub time{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--aqua);min-width:8.5ch}
+.clips{position:relative;flex:1;display:flex;gap:3px;height:32px;direction:ltr}
+.clips a{display:grid;place-items:center;background:var(--petrol);border-radius:5px;font-size:11.5px;text-decoration:none;overflow:hidden;white-space:nowrap;min-width:0}
+.clips a[aria-current=true]{background:var(--teal)}
+.needle{position:absolute;top:-6px;bottom:-4px;width:2px;background:var(--lip);left:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* grain, vignette, opening */
+.grain{position:fixed;inset:-50%;z-index:40;pointer-events:none;opacity:.075;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .7s steps(6) infinite}
+@keyframes grain{20%{translate:-3% 2%}40%{translate:2% -4%}60%{translate:-4% -1%}80%{translate:3% 3%}}
+body::after{content:"";position:fixed;inset:0;z-index:12;pointer-events:none;box-shadow:inset 0 0 180px 40px rgba(0,0,0,.55)}
+.intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#000;cursor:pointer;transition:opacity .45s,scale .45s}
+.intro.out{opacity:0;scale:1.35;pointer-events:none}
+.intro div{width:min(62vw,300px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:2px solid var(--ivory);box-shadow:0 0 0 18px #000,0 0 0 19px rgba(238,231,220,.4);background:conic-gradient(rgba(79,201,187,.34) var(--sw,0deg),transparent 0),linear-gradient(transparent calc(50% - 1px),rgba(238,231,220,.35) 50%,transparent calc(50% + 1px)),linear-gradient(90deg,transparent calc(50% - 1px),rgba(238,231,220,.35) 50%,transparent calc(50% + 1px))}
+.intro b{font-weight:900;font-size:min(30vw,140px);line-height:1}
+
+/* picks: coverflow */
+.flow{position:relative;height:min(72vh,590px);margin-top:30px;perspective:1400px;direction:ltr;overflow:hidden;touch-action:pan-y;cursor:grab}
+.pick{position:absolute;top:3%;left:50%;height:92%;aspect-ratio:9/16;border:0;padding:0;border-radius:20px;overflow:hidden;background:var(--petrol);cursor:pointer;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.16,1,.3,1),opacity .5s,filter .5s;filter:brightness(.42) saturate(.6)}
+@keyframes kb{to{scale:1.13}}
+.pick.on img:only-of-type{animation:kb 6s ease-in-out infinite alternate}
+.pick.on{filter:none;box-shadow:0 0 0 1px var(--amber),0 30px 90px -20px rgba(220,162,92,.55)}
+.pick img,.pick video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pick em{position:absolute;top:50%;left:50%;translate:-50% -50%;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:rgba(152,16,47,.9);font-style:normal;opacity:0}
+.pick.on em{opacity:1;animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(152,16,47,.65)}100%{box-shadow:0 0 0 24px rgba(152,16,47,0)}}
+.now{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;max-width:540px;margin:14px auto 0;text-align:center}
+.now>button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font-size:20px}
+.now>button:hover{border-color:var(--amber)}
+.now h3{font-size:19px;font-weight:800}.now p{color:var(--mut);font-size:13px}
+
+/* reviews */
+.revs{columns:3;column-gap:18px;margin-top:34px}
+.rev{display:block;width:100%;break-inside:avoid;margin-bottom:18px;border:0;padding:0;border-radius:16px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 24px 50px -28px #000,0 0 0 1px var(--line);transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(var(--tilt));transition:transform .3s,filter .3s,box-shadow .3s,opacity .6s,scale .6s cubic-bezier(.34,1.56,.64,1);filter:brightness(.88)}
+.rev:hover{filter:none;--tilt:0deg!important;position:relative;z-index:2;box-shadow:0 30px 70px -20px rgba(79,201,187,.5),0 0 0 2px var(--aqua)}
+.rev img{width:100%;height:auto}
+.rev.pre{opacity:0;scale:.6}
+@media(max-width:900px){.revs{columns:2}}
+@media(max-width:640px){.revs{columns:auto;display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-auto-columns:84%;gap:12px;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}.rev{margin:0;scroll-snap-align:center;--tilt:0deg!important}.flow{height:min(62vh,500px)}}
+#zoom{padding:10px;width:min(680px,94vw);cursor:zoom-out}#zoom img{width:100%;border-radius:12px}
+
+
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none}
+#pix{position:fixed;left:0;top:0;z-index:50;width:30px;height:35px;pointer-events:none;opacity:0;transition:opacity .15s;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+#pix canvas{width:100%;height:100%;image-rendering:pixelated;transform-origin:10% 10%;transition:scale .15s}
+#pix b{position:absolute;top:2px;inset-inline:auto;left:34px;width:max-content;max-width:150px;background:#fbfaf6;color:var(--night);font-size:11px;line-height:1.55;font-weight:700;padding:2px 8px;border-radius:7px;opacity:0;translate:-4px 0;transition:opacity .18s,translate .18s;text-align:center;filter:none;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+#pix.say b{opacity:1;translate:0 0}#pix.flip b{left:auto;right:34px}
+#pix.on{opacity:1}#pix.tap canvas{scale:.82}
+html.nc:not(:has(dialog[open])) *{cursor:none!important}
+html:has(dialog[open]) #pix{display:none}
+@media(pointer:coarse){#pix{display:none}}
+/* wipe in, like a cut transition */
+.wipe{clip-path:inset(0 0 100% 0);scale:1.06}
+.card,.tool{transition:clip-path .8s cubic-bezier(.76,0,.24,1),scale .8s,transform .18s}
+.card{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.card video{position:absolute;inset:0}
+
+/* about */
+.story{font-size:clamp(22px,3vw,38px);font-weight:600;line-height:1.75;max-width:24em;margin-top:26px}
+.story span{opacity:.14;transition:opacity .35s}.story span.lit{opacity:1}
+.tools{direction:ltr;margin-top:46px;border:1px solid var(--line);border-radius:18px;background:#010506;padding:16px;display:grid;gap:8px;position:relative;overflow:hidden}
+.tool{display:grid;grid-template-columns:190px 1fr;gap:12px;align-items:center}
+.tool b{font-weight:600;font-size:13.5px}
+.tool div{background:rgba(255,255,255,.03);border-radius:6px}
+.tool p{margin-left:var(--s);width:var(--w);background:linear-gradient(90deg,var(--c),#03171a);border-radius:6px;border-left:3px solid var(--ivory);padding:7px 12px;font-size:12.5px;direction:rtl;min-width:0}
+html[lang=en] .tool p{direction:ltr}
+.tools::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:var(--lip);left:210px;animation:play 9s linear infinite}
+@keyframes play{to{left:100%}}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:52px}
+.facts h3{font-weight:800;font-size:18px;color:var(--amber);margin-bottom:10px}
+.facts ul{list-style:none;color:var(--mut);font-size:14px}.facts li{border-top:1px solid var(--line);padding-block:11px}
+@media(max-width:820px){.facts{grid-template-columns:1fr}.tool{grid-template-columns:1fr;gap:3px}.tool p{margin-left:0;width:100%}.tools::after{display:none}}
+
+dialog[open]{animation:zoom .45s cubic-bezier(.16,1,.3,1)}
+@keyframes zoom{from{opacity:0;scale:.82;filter:blur(10px)}}
+.screen img{animation:ken 9s ease-in-out infinite alternate}
+@keyframes ken{to{scale:1.12}}
+.screen video{background:#000}
+@media(prefers-reduced-motion:reduce){.intro,.grain{display:none}.story span{opacity:1}}
+@media(max-width:640px){.scrub{padding-inline:6px}.scrub time{display:none}.clips{gap:2px}.clips a{font-size:9.5px}}
+@media(prefers-reduced-motion:reduce){.hero{height:auto}.stage{position:relative}.beat{position:relative;opacity:1;padding-block:60px 90px;background:var(--night)}.cue,.rev.pre{display:none}.rev.pre{display:block;opacity:1;scale:1}.stage{height:auto;overflow:hidden}.space,.shade{height:100svh}.me{bottom:auto;top:7svh;height:93svh}.leadin{top:50svh}}
+
+</style>
+</head>
+<body>
+<div class="intro" id="opening" aria-hidden="true"><div><b id="count">3</b></div></div>
+<div class="grain" aria-hidden="true"></div>
+<header id="head"><div class="wrap">
+  <a class="brand" href="#top">Ghada Naseem</a>
+  <nav><a href="#picks" data-t="nPicks"></a><a href="#love" data-t="nLove"></a><a href="#work" data-t="nWork"></a><a href="#about" data-t="nAbout"></a><a href="#order" data-order data-t="nOrder"></a><a href="#contact" data-t="nContact"></a></nav>
+  <button class="lang" id="lang" type="button">English</button>
+</div></header>
+
+<main id="top">
+<div class="hero" id="intro"><div class="stage" id="stage">
+  <div class="space"><div class="wall" id="wall"></div></div>
+  <div class="shade"></div>
+  <div class="me" id="me"><img src="img/cut.webp" alt="غادة نسيم"></div>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="leadin" id="leadin">
+    <b class="name" id="name" data-t="name"></b>
+    <h1 id="h1"></h1>
+    <p data-t="sub"></p>
+    <div class="actions">
+      <a class="btn red mag" href="#order" data-order data-t="start"></a>
+      <a class="btn mag" href="#picks" data-t="see"></a>
+    </div>
+  </div>
+  <p class="cue" id="cue" data-t="cue"></p>
+</div></div>
+
+<div class="beat" id="beat"><bdi id="views">+5,000,000</bdi><strong data-t="viewsT"></strong><p data-t="ordersT"></p></div>
+
+<section class="block wrap" id="picks">
+  <h2 data-t="picksH"></h2>
+  <p class="lead" data-t="picksP"></p>
+  <div class="flow" id="flow"></div>
+  <div class="now"><button type="button" id="fPrev" aria-label="السابق">‹</button><div><h3 id="nowT" aria-live="polite"></h3><p id="nowC"></p></div><button type="button" id="fNext" aria-label="التالي">›</button></div>
+</section>
+
+<section class="block wrap" id="love">
+  <h2 data-t="loveH"></h2>
+  <p class="lead" data-t="loveP"></p>
+  <div class="revs" id="revs"></div>
+</section>
+
+<section class="block wrap" id="work">
+  <h2 data-t="workH"></h2>
+  <p class="lead" data-t="workP"></p>
+  <div class="filters" id="filters" role="group"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="block wrap" id="about">
+  <h2 data-t="abH"></h2>
+  <p class="story" id="story"></p>
+  <div class="tools" id="tools"></div>
+  <div class="facts" id="facts"></div>
+</section>
+
+<div class="clients" style="margin-top:90px"><div class="wrap">
+  <p data-t="countries"></p>
+  <div class="brands"><span>Gulf Aviation Academy</span><span>Smile Tours</span><span>Revo Service</span><span>Food with Ibrahim</span><span>Omar Italica</span></div>
+</div></div>
+
+<section class="block wrap" id="order">
+  <h2 data-t="orderH"></h2>
+  <p class="lead" data-t="orderP"></p>
+  <form class="builder" id="builder">
+    <fieldset><legend data-t="qType"></legend><div class="opts" id="types"></div></fieldset>
+    <fieldset><legend data-t="qCount"></legend><div class="count"><input type="range" id="num" min="1" max="30" value="4"><output id="numOut">4</output></div></fieldset>
+    <div class="tl" aria-hidden="true"><div class="track" id="v1"></div><div class="track a" id="a1"></div></div>
+    <fieldset><legend data-t="qWhen"></legend><div class="opts" id="whens"></div></fieldset>
+    <a class="btn red" id="send" target="_blank" rel="noopener" data-t="send"></a>
+  </form>
+</section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <div><h2 data-t="endH"></h2><p class="lead" data-t="endP"></p></div>
+  <div class="contact">
+    <a id="waFoot" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25d366"/><path d="M12 5.2a6.8 6.8 0 0 0-5.8 10.3L5.3 18.8l3.4-.9A6.8 6.8 0 1 0 12 5.2z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.6 8.9c-.3.4-.4 1 0 1.8.7 1.6 2 2.7 3.6 3.3.8.3 1.4 0 1.7-.5l.2-.5-1.4-.8-.6.6c-.8-.3-1.7-1.2-2-2l.6-.6-.7-1.5z" fill="#fff"/></svg><span data-t="wa"></span><bdi>+20 101 336 8770</bdi></a>
+    <a href="https://www.instagram.com/ghada_naseem2" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fdc468"/><stop offset=".45" stop-color="#e1306c"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs><rect width="24" height="24" rx="7" fill="url(#ig)"/><rect x="5.2" y="5.2" width="13.6" height="13.6" rx="4.2" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="16.3" cy="7.7" r="1.1" fill="#fff"/></svg><span data-t="ig"></span><bdi>@ghada_naseem2</bdi></a>
+    <a href="https://www.linkedin.com/in/ghada-naseem-a238b5255" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0a66c2"/><rect x="5" y="9.4" width="2.8" height="9" fill="#fff"/><circle cx="6.4" cy="6.4" r="1.7" fill="#fff"/><path d="M10.4 9.4h2.7v1.3c.5-.9 1.5-1.5 2.9-1.5 2.6 0 3.2 1.7 3.2 3.9v5.3h-2.8v-4.7c0-1.1-.1-2-1.4-2s-1.8.9-1.8 2v4.7h-2.8z" fill="#fff"/></svg><span data-t="li"></span><bdi>Ghada Naseem</bdi></a>
+    <button type="button" class="copy" id="copy" data-t="copy"></button>
+  </div>
+</div></footer>
+
+<div class="scrub"><time id="tc">00:00:00</time><div class="clips" id="clips"><i class="needle" id="needle"></i></div></div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="pix" aria-hidden="true"><b></b><canvas width="52" height="60"></canvas></div>
+<dialog id="zoom"><img alt=""></dialog>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <button class="close" id="x" type="button" aria-label="إغلاق">×</button>
+  <div class="view">
+    <div class="screen" id="screen"></div>
+    <div class="info">
+      <h3 id="dTitle"></h3><p id="dCat"></p><p id="dNote"></p>
+      <a class="btn red" id="dAsk" target="_blank" rel="noopener"></a>
+      <div class="row"><button class="btn" id="prev" type="button" data-t="prev"></button><button class="btn" id="next" type="button" data-t="next"></button></div>
+    </div>
+  </div>
+</dialog>
+
+<script src="pix.js"></script>
+<script>
+/* كل عمل: id، التصنيف، العنوان بالعربي، العنوان بالإنجليزي. الفيديو الكامل videos/id.mp4 ونسخة التشغيل التلقائي videos/id-loop.mp4 وصورة الغلاف img/id.jpg */
+const W=[
+["n8","travel","حكاية من بين شجر الزيتون","A story from the olive grove"],
+["n1","travel","خبر حزين لمسافري أرمينيا","Sad news for Armenia travellers"],
+["n7","travel","ماذا ترتدي في بلد ثلجي","What to wear in a snowy country"],
+["n9","travel","جنغالوف هاتس، فطيرة أرمنية","Jingalov Hats, an Armenian flatbread"],
+["n6","travel","أرمينيا بالأبيض والأسود","Armenia in black and white"],
+["n5","ads","إعلان قهوة V60","V60 coffee ad"],
+["n10","ads","إعلان ألواح بناء خفيفة","Lightweight building panels ad"],
+["v-clinic","ads","إعلان مركز GLOW الطبي","GLOW Medical Center ad"],
+["n4","talk","موظف بالمهارة أم بالرغبة؟","Skill or will? Choosing an employee"],
+["n3","talk","مشهد حواري تمثيلي","An acted dialogue scene"],
+["n2","edu","خواطر","Reflections"]];
+const CATS=[["all","الكل","All"],["travel","سياحة وطيران","Travel and aviation"],["ads","إعلانات ومنتجات","Ads and products"],["talk","حواري وبودكاست","Talks and podcasts"],["edu","تعليمي وقصصي","Educational and story"]];
+const TYPES=[["ريلز","Reels"],["إعلان لمنتج","Product ad"],["فيديو سياحي","Travel video"],["مقاطع من بودكاست","Podcast clips"]];
+const WHENS=[["خلال أسبوع","Within a week"],["خلال أسبوعين","Within two weeks"],["شغل شهري مستمر","Ongoing monthly work"]];
+
+const T={
+ar:{nPicks:"مختارات",nLove:"آراء العملاء",name:"غادة نسيم",start:"اطلب مونتاجك",viewsT:"مشاهدة من فيديوهات اشتغلتها مع عملائي",ordersT:"ومئات الطلبات التي تحولت إلى مكاسب لعملاء وثقوا في شغلي.",cue:"انزل وكمّل المشهد",picksH:"تتشاف مرتين",picksP:"اسحب بين اللقطات، واضغط على التي في المنتصف لتشتغل بصوتها.",loveH:"رسائل بعد التسليم",loveP:"من محادثاتي مع العملاء كما وصلتني. اضغط على أي رسالة لتكبّرها.",play:"اضغط للمشاهدة بالصوت",look:"لقطة من العمل",link:"يفتح الفيديو",open:"افتح الفيديو على الرابط",sName:"اسمي غادة، أهلًا بيك!",sWa:"كلّمني واتساب، برد بسرعة!",sIg:"شوف شغلي على إنستجرام!",sLi:"وده لينكدإن للشغل الجد",sCopy:"انسخ الرقم وكلّمني!",sPlay:"دوس واتفرج على الفيديو!",sRev:"دي رسائل عملائي بجد!",sLang:"Hello! نبدّل اللغة؟",sSkin:"جرّب ستايل البيكسل!",sFilter:"اختار نوع الشغل",sClips:"تعالى ننتقل للقسم ده",sFlow:"لفّ واتفرج على الباقي",sViews:"أكتر من 5 مليون مشاهدة!",sTool:"دي برامجي المفضلة",sH2:"القسم ده حلو، صح؟",sNav:"يلا بينا!",sBtn:"دوس، مستنياك!",sSend:"يلا ابعت!",sOpt:"اختار اللي يناسبك",sNum:"كام فيديو تحتاج؟",sBrand:"عملاء بجد!",sIdle:"فينك؟ وحشتني...",sBye:"رايح فين؟ استنى!",sBack:"رجعت! هههه",pHi:"ههه يلا نبدأ!",pPick:"اختيار حلو!",pSend:"يلا! دوس إرسال في واتساب",toPx:"ستايل بيكسل",toCine:"ستايل سينما",nWork:"الأعمال",nAbout:"عنّي",nOrder:"اطلب",nContact:"تواصل",h1:"أحوّل اللقطات الخام إلى قصص تأسرك حتى آخر ثانية",sub:"محرّرة فيديو ومصممة موشن. إعلانات وريلز للسياحة والطيران والمنتجات والبودكاست.",talk:"لنتحدث عن مشروعك",see:"شاهد الشغل",workH:"مكتبة الأعمال",workP:"كل الأعمال تشتغل هنا بدون صوت. اضغط على أي فيديو ليكبر ويشتغل بصوته.",abH:"خلف المونتاج",story:"أرى كل فيديو حكاية لها بداية تشدّ، ووسط لا يملّ، ونهاية تُحرّك المشاهد. أعمل فيها على القصّ والإيقاع، والموشن، وتصحيح الألوان، وهندسة الصوت، لتخرج بشكل يليق بعلامتك.",toolUse:["المونتاج والقص","الموشن جرافيك","تصحيح الألوان","تنقية الصوت","الدمج والماسكات","التصدير بجودة عالية","أدوات مساندة"],ai:"أدوات الذكاء الاصطناعي",facts:[["الخبرة",["أكثر من 5 ملايين مشاهدة ومئات الطلبات من الشغل مع العملاء","نحو عام ونصف في صناعة المحتوى ومونتاج الإعلانات","عمل حر على Upwork بتقييمات 5 نجوم","محرّرة فيديو في Smile Tours للسياحة بأرمينيا","فيديوهات ترويجية لأكاديمية الخليج للطيران و Revo Service","سلسلة بودكاست متعددة المجالات لشركة الفرصة المميزة السعودية"]],["التعليم",["بكالوريوس الهندسة الزراعية، جامعة كفر الشيخ، 2021 إلى 2025","العربية والإنجليزية"]],["التدريب",["مونتاج Premiere Pro و After Effects، تدريب وتعلم ذاتي","إدارة الإعلانات الرقمية، منصة إدراك","صناعة المحتوى، منصة معارف","مسار تطوير الويب، مبادرة FWD","مهارات التوظيف، UCCD"]]],countries:"عملاء من السعودية والإمارات وقطر وأرمينيا وبريطانيا وفرنسا والولايات المتحدة.",orderH:"ركّب طلبك على التايملاين",orderP:"ثلاثة اختيارات، وتُكتب رسالتك على واتساب تلقائيًا.",qType:"ماذا تحتاج؟",qCount:"كم فيديو؟",qWhen:"متى تحتاجها؟",send:"أرسل الطلب على واتساب",endH:"لقطاتك تستحق مونتاجًا يليق بها",endP:"أرسل فكرة المشروع ومثالًا لأسلوب يعجبك، ونبدأ من هناك.",wa:"واتساب",ig:"إنستجرام",li:"لينكدإن",copy:"انسخ رقم الواتساب",copied:"تم نسخ الرقم",copyFail:"حدد الرقم وانسخه يدويًا",prev:"السابق",next:"التالي",ask:"اطلب الفيديو الكامل",like:"أريد فيديو بهذا الأسلوب",soon:"المعروض صورة من العمل، والفيديو الكامل يُضاف قريبًا.",hi:"أهلًا غادة، شاهدت أعمالك وأود الحديث عن مشروع.",askMsg:"أهلًا غادة، أود مشاهدة الفيديو: ",likeMsg:"أهلًا غادة، أريد فيديو بأسلوب: ",order:(t,n,w)=>`أهلًا غادة، أحتاج مونتاج.\nالنوع: ${t}\nالعدد: ${n}\nالموعد: ${w}`},
+en:{nPicks:"Selects",nLove:"Reviews",name:"Ghada Naseem",start:"Order your edit",viewsT:"views on videos I made with my clients",ordersT:"And hundreds of orders that turned into earnings for clients who trusted my work.",cue:"Scroll to keep watching",picksH:"Worth a second watch",picksP:"Swipe through, and tap the one in the middle to watch it with sound.",loveH:"Messages after delivery",loveP:"From my client chats, as they arrived. Tap any message to enlarge it.",play:"Tap to watch with sound",look:"A frame from the piece",link:"Opens the video",open:"Open the video link",sName:"I’m Ghada, welcome!",sWa:"Message me on WhatsApp!",sIg:"See my work on Instagram!",sLi:"And LinkedIn for the serious stuff",sCopy:"Copy my number and call me!",sPlay:"Click to watch the video!",sRev:"Real messages from clients!",sLang:"Hola! Switch language?",sSkin:"Try the pixel style!",sFilter:"Pick a type of work",sClips:"Let’s jump to this part",sFlow:"Swipe to see more",sViews:"Over 5 million views!",sTool:"My favourite tools",sH2:"Nice section, right?",sNav:"Let’s go!",sBtn:"Click me, I’m waiting!",sSend:"Hit send!",sOpt:"Pick what fits you",sNum:"How many videos?",sBrand:"Real clients!",sIdle:"Where are you? I miss you...",sBye:"Leaving already? Wait!",sBack:"You’re back! haha",pHi:"Haha, let’s start!",pPick:"Nice pick!",pSend:"Now hit send in WhatsApp!",toPx:"Pixel look",toCine:"Cinema look",nWork:"Work",nAbout:"About",nOrder:"Order",nContact:"Contact",h1:"I turn raw footage into stories people watch to the end",sub:"Video editor and motion designer. Ads and reels for travel, aviation, products and podcasts.",talk:"Let’s talk about your project",see:"See the work",workH:"The work",workP:"Every piece plays right here, muted. Tap any video to open it with sound.",abH:"Behind the edit",story:"Every video is a story: an opening that grabs, a middle that never drags, and an ending that moves people to act. I work on the cut and rhythm, motion, color and sound so it looks worthy of your brand.",toolUse:["Editing and cutting","Motion graphics","Color grading","Audio cleanup","Masking and compositing","High quality export","Supporting tools"],ai:"AI tools",facts:[["Experience",["Over 5 million views and hundreds of orders from client work","About a year and a half of content creation and ad editing","Freelancer on Upwork with 5-star ratings","Video editor at Smile Tours, an Armenian tourism company","Promo videos for Gulf Aviation Academy and Revo Service","Multi-industry podcast series for Al Forsah Al Momayazah, Saudi Arabia"]],["Education",["BSc Agricultural Engineering, Kafr Elsheikh University, 2021 to 2025","Arabic and English"]],["Training",["Premiere Pro and After Effects, courses and self-study","Digital Advertising Management, Edraak","Content Creation, Maaref","Web Development tracks, FWD","Employability Skills, UCCD"]]],countries:"Clients in Saudi Arabia, the UAE, Qatar, Armenia, the UK, France and the USA.",orderH:"Build your order on the timeline",orderP:"Three choices, and your WhatsApp message writes itself.",qType:"What do you need?",qCount:"How many videos?",qWhen:"When do you need them?",send:"Send the order on WhatsApp",endH:"Your footage deserves a worthy edit",endP:"Send the idea and an example of a style you like. We start there.",wa:"WhatsApp",ig:"Instagram",li:"LinkedIn",copy:"Copy WhatsApp number",copied:"Number copied",copyFail:"Select the number and copy it",prev:"Previous",next:"Next",ask:"Ask for the full video",like:"I want this style",soon:"This is a frame from the piece. The full video is coming soon.",hi:"Hi Ghada, I saw your portfolio and I’d like to talk about a project.",askMsg:"Hi Ghada, I’d like to watch this video: ",likeMsg:"Hi Ghada, I’d like a video in this style: ",order:(t,n,w)=>`Hi Ghada, I need video editing.\nType: ${t}\nCount: ${n}\nTiming: ${w}`}};
+
+const $=id=>document.getElementById(id);
+let L="ar",filter="all",open=0,list=W;
+try{L=localStorage.getItem("gn-lang")==="en"?"en":"ar"}catch(e){}
+const wa=m=>"https://wa.me/201013368770?text="+encodeURIComponent(m);
+const li=()=>L==="ar"?0:1;
+const title=w=>w[2+li()];
+const catName=k=>CATS.find(c=>c[0]===k)[1+li()];
+
+const grid=$("grid");
+W.forEach(w=>{
+  const b=document.createElement("button");b.type="button";b.className="card has";b.dataset.id=w[0];b.dataset.cat=w[1];
+  b.innerHTML=`<video muted loop playsinline preload="none" poster="img/${w[0]}.jpg" data-src="videos/${w[0]}-loop.mp4"></video><span></span>`;
+  b.onclick=()=>show(w);
+  grid.append(b);
+});
+
+function applyFilter(){
+  [...grid.children].forEach(c=>c.hidden=filter!=="all"&&c.dataset.cat!==filter);
+  [...$("filters").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===filter));
+  list=W.filter(w=>filter==="all"||w[1]===filter);
+}
+let lastDown=0;
+function show(w){
+  if(performance.now()-lastDown<400&&!$("dlg").open&&!still){lastDown=0;return void setTimeout(()=>show(w),280)}
+  open=list.indexOf(w);
+  const s=$("screen");s.textContent="";
+  const m=document.createElement("video");m.src=`videos/${w[0]}.mp4`;m.controls=true;m.playsInline=true;m.poster=`img/${w[0]}.jpg`;m.muted=false;
+  s.append(m);m.play().catch(()=>{});
+  $("dNote").textContent="";$("dTitle").textContent=title(w);$("dCat").textContent=catName(w[1]);
+  $("dAsk").textContent=T[L].like;$("dAsk").href=wa(T[L].likeMsg+title(w));
+  if(!$("dlg").open)$("dlg").showModal();
+  document.querySelectorAll(".pick video,.scr video,.card video").forEach(v=>v.pause());
+}
+const step=d=>show(list[(open+d+list.length)%list.length]);
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+$("x").onclick=()=>$("dlg").close();
+$("dlg").onclose=()=>{$("screen").textContent="";flow();seen.forEach(v=>v.play().catch(()=>{}));if(heroOn&&!still)wallVids.forEach(v=>v.play().catch(()=>{}))};
+$("dlg").onclick=e=>{if(e.target===$("dlg"))$("dlg").close()};
+$("dlg").onkeydown=e=>{if(e.target.tagName==="VIDEO")return;if(e.key==="ArrowLeft")step(L==="ar"?1:-1);if(e.key==="ArrowRight")step(L==="ar"?-1:1)};
+
+function radios(box,name,data){
+  const cur=+(document.querySelector(`[name=${name}]:checked`)?.value||0);
+  $(box).innerHTML=data.map((d,i)=>`<label><input type="radio" name="${name}" value="${i}"${i===cur?" checked":""}><span>${d[li()]}</span></label>`).join("");
+}
+function order(){
+  const n=+$("num").value;$("numOut").textContent=n;
+  if($("v1").children.length!==n){$("v1").innerHTML="<i></i>".repeat(n);$("a1").innerHTML="<i></i>".repeat(n)}
+  const pick=k=>+document.querySelector(`[name=${k}]:checked`).value;
+  $("send").href=wa(T[L].order(TYPES[pick("type")][li()],n,WHENS[pick("when")][li()]));
+}
+$("builder").oninput=order;$("builder").onsubmit=e=>e.preventDefault();
+
+const SECTIONS=[["intro",["البداية","Intro"],1.2],["picks",["مختارات","Selects"],1.2],["love",["آراء","Reviews"],1],["work",["الأعمال","Work"],1.8],["about",["عنّي","About"],1],["order",["اطلب","Order"],1],["contact",["تواصل","Contact"],1]];
+SECTIONS.forEach(s=>{const a=document.createElement("a");a.href="#"+s[0];a.style.flex=s[2];$("clips").append(a)});
+function scrub(){
+  const links=[...$("clips").querySelectorAll("a")],mark=scrollY+innerHeight*.35;
+  let i=0;SECTIONS.forEach((s,k)=>{if($(s[0]).offsetTop<=mark)i=k});
+  const max=document.documentElement.scrollHeight-innerHeight,end=scrollY>=max-4;if(end)i=SECTIONS.length-1;
+  links.forEach((a,k)=>a.setAttribute("aria-current",k===i));
+  const top=k=>k===0?0:Math.min($(SECTIONS[k][0]).offsetTop-innerHeight*.35,max);
+  const a=top(i),b=i<SECTIONS.length-1?top(i+1):max;
+  const f=end?1:Math.max(0,Math.min(1,(scrollY-a)/Math.max(1,b-a)));
+  $("needle").style.left=(links[i].offsetLeft+f*(links[i].offsetWidth-2))+"px";
+  const fr=Math.round(max>0?Math.min(1,scrollY/max)*60*25:0),p=n=>String(n).padStart(2,"0");
+  $("tc").textContent=`${p(Math.floor(fr/1500))}:${p(Math.floor(fr/25)%60)}:${p(fr%25)}`;
+}
+addEventListener("scroll",scrub,{passive:true});addEventListener("resize",scrub);
+
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const find=id=>W.find(w=>w[0]===id);
+const touch=matchMedia("(pointer:coarse)").matches;
+const openFrom=(w,pool)=>{list=pool;show(w)};
+const clamp=v=>Math.max(0,Math.min(1,v));
+const vid=id=>{const v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.preload="metadata";v.poster=`img/${id}.jpg`;v.src=`videos/${id}-loop.mp4`;return v};
+
+/* ===== المشهد الأول: حائط شاشات حوالين غادة ===== */
+const wallIds=Array.from({length:27},(_,i)=>W[(i*5)%W.length][0]);
+const WALLVID=new Set([2*3+1,6*3+1,3*3+0,1*3+1,4*3+2]);
+wallIds.forEach((id,i)=>{const c=Math.floor(i/3),r=i%3,b=document.createElement("button");b.type="button";b.className="scr";b.dataset.id=id;
+  b.style.setProperty("--a",(c-4)*-15+"deg");b.style.setProperty("--ty",((r-1)*432+(c%2?110:-40))+"px");
+  if(c<2||c>6)b.tabIndex=-1;
+  if(WALLVID.has(i))b.append(vid(id));else b.innerHTML=`<img src="img/${id}.jpg" alt="">`;
+  b.onclick=()=>openFrom(find(id),W.slice());$("wall").append(b)});
+
+const stage=$("stage"),dust=$("dust"),dg=dust.getContext("2d");
+const M={x:innerWidth*.35,y:innerHeight*.42,sx:innerWidth*.35,sy:innerHeight*.42,moved:0};
+const bits=Array.from({length:innerWidth<700?45:110},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,v:Math.random()*.0006+.00015,dx:0,dy:0}));
+let heroOn=true,P=0;
+stage.addEventListener("pointermove",e=>{const r=stage.getBoundingClientRect();M.x=e.clientX-r.left;M.y=e.clientY-r.top;M.moved=performance.now();
+  const n=$("name").getBoundingClientRect();$("name").style.setProperty("--nx",(e.clientX-n.left)+"px");$("name").style.setProperty("--ny",(e.clientY-n.top)+"px");
+});
+function hero(){
+  if(still)return;
+  P+=(clamp(scrollY/innerHeight)-P)*.14;
+  const a=clamp(P/.9),lead=$("leadin");
+  lead.style.opacity=1-clamp(P/.7);lead.style.visibility=P>.72?"hidden":"visible";lead.style.transform=`translateY(${-a*70}px)`;
+  $("me").style.opacity=1-clamp((P-.5)/.5);$("me").style.transform=`translate(${M.px||0}px,${a*60}px) scale(${1+a*.14})`;
+  $("cue").style.opacity=1-clamp(P/.18);
+}
+let last=0;
+function film(t){
+  requestAnimationFrame(film);
+  if(!heroOn||$("dlg").open||t-last<15)return;last=t;
+  const w=stage.clientWidth,h=stage.clientHeight;
+  if(t-M.moved>3500){M.x=w*(.4+.24*Math.sin(t/2300));M.y=h*(.42+.2*Math.cos(t/1700))}
+  M.sx+=(M.x-M.sx)*.07;M.sy+=(M.y-M.sy)*.07;
+  const mx=M.sx/w-.5,my=M.sy/h-.5;
+  stage.style.setProperty("--x",M.sx+"px");stage.style.setProperty("--y",M.sy+"px");
+  stage.style.setProperty("--mx",mx.toFixed(2));
+  M.px=mx*-34;
+  const fit=Math.max(.62,Math.min(1.1,w/1300));
+  $("wall").style.transform=`translateZ(${P*420}px) scale(${fit}) rotateX(${my*8}deg) rotateY(${mx*-30+Math.sin(t/5200)*7+P*34}deg)`;
+  hero();
+  if(dust.width!==w||dust.height!==h){dust.width=w;dust.height=h}
+  dg.clearRect(0,0,w,h);
+  const sq=false;bits.forEach(p=>{p.y-=p.v*(1+P*8);if(p.y<0){p.y=1;p.x=Math.random()}
+    let x=p.x*w+p.dx,y=p.y*h+p.dy;const ex=x-M.sx,ey=y-M.sy,d=Math.hypot(ex,ey);
+    if(d<130&&d>1){p.dx+=ex/d*(130-d)*.06;p.dy+=ey/d*(130-d)*.06}p.dx*=.93;p.dy*=.93;
+    dg.fillStyle=`rgba(255,222,176,${d<260?.75:.22})`;if(sq){const u=p.r>1.4?6:3;dg.fillRect(x-x%3,y-y%3,u,u)}else{dg.beginPath();dg.arc(x,y,p.r,0,7);dg.fill()}});
+}
+const wallVids=[...document.querySelectorAll(".scr video")];
+new IntersectionObserver(([e])=>{heroOn=e.isIntersecting;wallVids.forEach(v=>heroOn&&!still?v.play().catch(()=>{}):v.pause());}).observe($("intro"));
+addEventListener("scroll",()=>{$("head").classList.toggle("solid",scrollY>$("intro").offsetHeight-80)},{passive:true});
+
+/* ===== تتشاف مرتين ===== */
+const PICKS=["n8","n1","n7","v-clinic","n5","n9","n10","n4","n6"].map(find);
+let cur=0,flowOn=false,flowHover=false,dragX=null,swiped=false;
+PICKS.forEach((w,i)=>{const b=document.createElement("button");b.type="button";b.className="pick";b.dataset.id=w[0];
+  b.innerHTML=`<img src="img/${w[0]}.jpg" alt="" draggable="false">`+'<em aria-hidden="true">▶</em>';
+  b.insertBefore(vid(w[0]),b.querySelector("em"));
+  b.onclick=()=>{if(swiped)return;if(i===cur)openFrom(w,PICKS);else{cur=i;flow()}};$("flow").append(b)});
+function flow(tx=0,ty=0){
+  const n=PICKS.length,box=$("flow"),first=box.children[0],gap=first.offsetWidth*(innerWidth<640?.58:.74),dir=L==="ar"?-1:1;
+  [...box.children].forEach((b,i)=>{let d=((i-cur)%n+n)%n;if(d>n/2)d-=n;const a=Math.abs(d),on=!d;
+    b.style.transform=`translateX(calc(-50% + ${d*gap*dir}px)) translateZ(${-a*190}px) rotateY(${on?tx:-Math.sign(d)*dir*32}deg) rotateX(${on?ty:0}deg)`;
+    b.style.opacity=a>3?0:1;b.style.zIndex=10-a;b.style.pointerEvents=a>3?"none":"";b.tabIndex=on?0:-1;b.classList.toggle("on",on);
+    const v=b.querySelector("video");if(v)a<=1&&flowOn&&!still&&!$("dlg").open?v.play().catch(()=>{}):v.pause()});
+  const w=PICKS[cur];box.children[cur].setAttribute("aria-label",title(w));
+  $("nowT").textContent=title(w);$("nowC").textContent=catName(w[1])+(L==="ar"?"، ":", ")+T[L].play;
+}
+const turn=d=>{cur=(cur+d+PICKS.length)%PICKS.length;flow()};
+$("fPrev").onclick=()=>turn(-1);$("fNext").onclick=()=>turn(1);
+$("flow").onpointerdown=e=>{dragX=e.clientX;swiped=false};
+addEventListener("pointerup",e=>{if(dragX===null)return;const d=e.clientX-dragX;dragX=null;if(Math.abs(d)>45){swiped=true;turn((d>0?1:-1)*(L==="ar"?1:-1));setTimeout(()=>swiped=false,50)}});
+addEventListener("pointercancel",()=>dragX=null);
+$("flow").onpointermove=e=>{if(e.pointerType!=="mouse"||dragX!==null||still)return;flowHover=true;const r=$("flow").getBoundingClientRect();flow((e.clientX-r.left-r.width/2)/r.width*26,-(e.clientY-r.top-r.height/2)/r.height*14)};
+$("flow").onpointerleave=()=>{flowHover=false;flow()};
+new IntersectionObserver(([e])=>{flowOn=e.isIntersecting;flow()},{threshold:.35}).observe($("flow"));
+setInterval(()=>{if(flowOn&&!flowHover&&!still&&!$("dlg").open&&!$("picks").contains(document.activeElement))turn(1)},4200);
+addEventListener("resize",()=>flow());
+
+/* ===== رسائل العملاء ===== */
+const REVS=[[1,720,330],[2,523,268],[16,520,147],[7,526,249],[10,512,157],[8,524,319],[3,490,108],[6,524,293],[11,514,148],[5,524,222],[14,522,199],[12,529,189],[4,519,157],[13,529,170],[15,516,187],[9,521,114]];
+REVS.forEach(([n,w,h],i)=>{const b=document.createElement("button");b.type="button";b.className="rev";b.style.setProperty("--tilt",[-1.6,1.2,-.6,1.8,-1.1][i%5]+"deg");
+  b.innerHTML=`<img src="img/r${n}.webp" width="${w}" height="${h}" alt="رسالة من عميل" loading="lazy">`;
+  b.onclick=()=>{$("zoom").firstElementChild.src=`img/r${n}.webp`;$("zoom").showModal()};$("revs").append(b)});
+$("zoom").onclick=()=>$("zoom").close();
+
+/* حركة مع الماوس: ميل الكروت والأزرار المغناطيسية */
+const tilt=(el,k)=>{el.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||still)return;const r=el.getBoundingClientRect();el.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*k+"deg");el.style.setProperty("--rx",-((e.clientY-r.top)/r.height-.5)*k+"deg")});
+  el.addEventListener("pointerleave",()=>{el.style.removeProperty("--rx");el.style.removeProperty("--ry")})};
+document.querySelectorAll(".rev").forEach(el=>tilt(el,12));
+document.querySelectorAll(".card").forEach(el=>tilt(el,18));
+/* الكروت تشتغل لوحدها بدون صوت وهي ظاهرة فقط */
+const seen=new Set();
+if(!still){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector("video");if(!v)return;
+  if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;seen.add(v);if(!$("dlg").open)v.play().catch(()=>{})}else{seen.delete(v);v.pause()}}),{threshold:.35});
+  document.querySelectorAll(".card").forEach(c=>io.observe(c))}
+document.querySelectorAll(".mag").forEach(el=>{el.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||still)return;const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.4}px) scale(1.05)`});
+  el.addEventListener("pointerleave",()=>el.style.transform="")});
+
+
+/* tools as timeline tracks */
+const TOOLS=[["Premiere Pro",0,88,"#0f6a70"],["After Effects",14,62,"#4a3b78"],["DaVinci Resolve",34,52,"#8a5a24"],["Audition",8,58,"#1d6a4a"],["Photoshop",26,50,"#1d4f7a"],["Media Encoder",52,48,"#6a2338"],["AI",18,66,"#35565a"]];
+function about(){
+  $("story").innerHTML=T[L].story.split(" ").map(x=>`<span>${x}</span>`).join(" ");
+  $("tools").innerHTML=TOOLS.map((t,i)=>`<div class="tool"><b>${t[0]==="AI"?T[L].ai:t[0]}</b><div><p style="--s:${t[1]}%;--w:${t[2]}%;--c:${t[3]}">${T[L].toolUse[i]}</p></div></div>`).join("");
+  $("facts").innerHTML=T[L].facts.map(f=>`<div><h3>${f[0]}</h3><ul>${f[1].map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+}
+function light(){
+  const el=$("story"),r=el.getBoundingClientRect(),k=still?1:(innerHeight*.85-r.top)/(r.height+innerHeight*.25);
+  const w=el.children,n=Math.round(Math.max(0,Math.min(1,k))*w.length);
+  for(let i=0;i<w.length;i++)w[i].classList.toggle("lit",i<n);
+}
+addEventListener("scroll",light,{passive:true});
+
+function render(){
+  const d=document.documentElement;d.lang=L;d.dir=L==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[L][e.dataset.t]);
+  $("h1").innerHTML=T[L].h1.split(" ").map((x,i)=>`<span style="--i:${i}">${x}</span>`).join(" ");
+  about();
+  document.querySelectorAll(".scr").forEach(b=>b.setAttribute("aria-label",title(find(b.dataset.id))));
+  $("lang").textContent=L==="ar"?"English":"عربي";
+  $("filters").innerHTML="";
+  CATS.forEach(c=>{const b=document.createElement("button");b.type="button";b.dataset.k=c[0];
+    const n=c[0]==="all"?W.length:W.filter(w=>w[1]===c[0]).length;
+    b.textContent=`${c[1+li()]} (${n})`;b.onclick=()=>{filter=c[0];applyFilter();scrub()};$("filters").append(b)});
+  W.forEach(w=>{const c=grid.querySelector(`[data-id="${w[0]}"]`);c.querySelector("span").textContent=title(w);c.setAttribute("aria-label",title(w))});
+  $("waFoot").href=wa(T[L].hi);
+  radios("types","type",TYPES);radios("whens","when",WHENS);
+  [...$("clips").querySelectorAll("a")].forEach((a,i)=>a.textContent=SECTIONS[i][1][li()]);
+  applyFilter();order();scrub();light();flow();hero();
+}
+$("lang").onclick=()=>{$("intro").style.setProperty("--d","0s");L=L==="ar"?"en":"ar";try{localStorage.setItem("gn-lang",L)}catch(e){}render()};
+$("copy").onclick=async()=>{let k="copied";try{await navigator.clipboard.writeText("+201013368770")}catch(e){k="copyFail"}$("copy").textContent=T[L][k]};
+render();
+
+/* عدّاد المشاهدات: يعدّ بسلاسة لما يظهر */
+if(!still){$("views").textContent="+0";let ran=false;
+  new IntersectionObserver(([e])=>{if(!e.isIntersecting||ran)return;ran=true;let t0;const f=t=>{t0??=t;const k=Math.min(1,(t-t0)/2600),v=Math.round(5e6*(1-Math.pow(1-k,3)));$("views").textContent="+"+v.toLocaleString("en-US");if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.5}).observe($("beat"))}
+
+/* قصاصات احتفال تطير عند الضغط */
+const fxc=$("fx"),cf_fg=fxc.getContext("2d"),conf=[];let cf_fOn=false,dpr=Math.min(devicePixelRatio||1,2);
+const cf_fit=()=>{fxc.width=innerWidth*dpr;fxc.height=innerHeight*dpr;cf_fg.setTransform(dpr,0,0,dpr,0,0)};cf_fit();addEventListener("resize",cf_fit);
+const cf_COL=["#f2b95f","#4fc9bb","#e0244f","#fff6e6","#f7d9a8"];
+let cf_SPR=null;
+function cf_burst(x,y,n,pw){if(still)return;cf_SPR=cf_SPR||PX.items();
+  for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2.6,v=(3+Math.random()*5)*pw,sp=Math.random()<.22;
+    conf.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*6.28,vr:(Math.random()-.5)*.35,w:3+Math.random()*4,h:5+Math.random()*5,c:cf_COL[i%5],s:sp?cf_SPR[i%cf_SPR.length]:null,life:0,max:70+Math.random()*40})}
+  if(!cf_fOn){cf_fOn=true;requestAnimationFrame(cf_tick)}}
+function cf_tick(){cf_fg.clearRect(0,0,innerWidth,innerHeight);
+  for(let i=conf.length-1;i>=0;i--){const b=conf[i];b.life++;b.vx*=.985;b.vy=b.vy*.985+.28;b.x+=b.vx;b.y+=b.vy;b.r+=b.vr;
+    if(b.life>b.max||b.y>innerHeight+20){conf.splice(i,1);continue}
+    cf_fg.save();cf_fg.globalAlpha=Math.min(1,(b.max-b.life)/25);cf_fg.translate(b.x,b.y);cf_fg.rotate(b.r);
+    if(b.s){cf_fg.imageSmoothingEnabled=false;const k=2;cf_fg.drawImage(b.s,-b.s.width*k/2,-b.s.height*k/2,b.s.width*k,b.s.height*k)}
+    else{cf_fg.fillStyle=b.c;cf_fg.fillRect(-b.w/2,-b.h/2,b.w,b.h)}
+    cf_fg.restore()}
+  if(conf.length)requestAnimationFrame(cf_tick);else cf_fOn=false}
+addEventListener("pointerdown",e=>{if($("dlg").open||$("zoom").open)return;lastDown=performance.now();
+  const big=e.target.closest?.("#send,.btn.red,.card,.pick,.scr");cf_burst(e.clientX,e.clientY,big?46:22,big?1.25:1)});
+
+/* الماوس: غادة بكسل صغيرة بحجم المؤشر، وبتعلّق حسب اللي واقف عليه */
+if(!touch&&!still){const p=$("pix"),bub=p.querySelector("b"),g=p.querySelector("canvas").getContext("2d"),F={smile:PX.frame("smile"),laugh:PX.frame("laugh"),wow:PX.frame("wow"),sad:PX.frame("sad")};
+  const SAYS=[[".name,.brand","sName","laugh"],["#waFoot","sWa","laugh"],["a[href*='instagram']","sIg","wow"],["a[href*='linkedin']","sLi","smile"],["#copy","sCopy","laugh"],[".scr,.pick,.card","sPlay","wow"],[".rev","sRev","laugh"],["#lang","sLang","smile"],[".filters button","sFilter","smile"],[".clips a","sClips","smile"],["#fPrev,#fNext","sFlow","smile"],["#beat","sViews","wow"],[".tool","sTool","smile"],["#send","sSend","laugh"],[".opts label","sOpt","smile"],["#num","sNum","smile"],["nav a","sNav","smile"],[".btn","sBtn","laugh"],["h2","sH2","smile"],[".brands span","sBrand","smile"]];
+  let face="",cx=-99,cy=-99,tx=-99,ty=-99,t0=0,hold=0,lastEl=null,idle=0,sad=false;
+  const set=k=>{if(k===face)return;face=k;g.clearRect(0,0,52,60);g.drawImage(F[k],0,0)};set("smile");
+  const say=(k,ms)=>{bub.textContent=T[L][k];p.classList.add("say");clearTimeout(hold);hold=setTimeout(()=>p.classList.remove("say"),ms)};
+  const wake=()=>{clearTimeout(idle);idle=setTimeout(()=>{sad=true;set("sad");say("sIdle",4200)},7000)};
+  document.documentElement.classList.add("nc");
+  addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;tx=e.clientX;ty=e.clientY;p.classList.add("on");p.classList.toggle("flip",tx>innerWidth-190);
+    const t=e.target;let hit=null;for(const r of SAYS){const m=t.closest?.(r[0]);if(m){hit=[m,r];break}}
+    if(sad){sad=false;set("laugh");say("sBack",1600);lastEl=hit?hit[0]:null}
+    else if(hit){set(hit[1][2]);if(hit[0]!==lastEl){lastEl=hit[0];say(hit[1][1],2200)}}
+    else{lastEl=null;set("smile")}
+    wake()},{passive:true});
+  addEventListener("pointerdown",()=>{set("laugh");setTimeout(()=>{if(face==="laugh"&&!sad)set("smile")},500);p.classList.add("tap");clearTimeout(t0);t0=setTimeout(()=>p.classList.remove("tap"),160)});
+  document.documentElement.addEventListener("pointerleave",()=>{p.classList.remove("on","say");clearTimeout(idle)});
+  (function mv(){cx+=(tx-cx)*.35;cy+=(ty-cy)*.35;p.style.transform=`translate(${cx-3}px,${cy-2}px)`;requestAnimationFrame(mv)})()}
+
+/* عدّاد بداية الفيلم 3-2-1 */
+let opened=false;
+function openUp(){if(opened)return;opened=true;const o=$("opening");if(!o)return;o.classList.add("out");$("intro").style.setProperty("--d","0.1s");restart();setTimeout(()=>o.remove(),500)}
+function restart(){document.querySelectorAll(".name,h1 span").forEach(e=>{e.style.animationName="none";void e.offsetWidth;e.style.animationName=""})}
+$("opening").onclick=openUp;
+if(still){$("opening").remove()}else{
+  let t0;const count=t=>{if(opened)return;t0??=t;const k=(t-t0)/520;if(k>=3)return openUp();$("count").textContent=3-Math.floor(k);$("opening").firstElementChild.style.setProperty("--sw",(k%1)*360+"deg");requestAnimationFrame(count)};
+  requestAnimationFrame(count);setTimeout(openUp,2400);
+  const hidden=new Set([...document.querySelectorAll(".card,.tool")].filter(el=>el.getBoundingClientRect().top>innerHeight));
+  hidden.forEach(el=>el.classList.add("wipe"));
+  const reveal=()=>{let i=0;hidden.forEach(el=>{if(!el.hidden&&el.getBoundingClientRect().top<innerHeight-40){hidden.delete(el);setTimeout(()=>el.classList.remove("wipe"),i++%5*90)}})};
+  addEventListener("scroll",reveal,{passive:true});$("filters").addEventListener("click",()=>setTimeout(reveal,50));
+  const pop=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{if(e.isIntersecting){pop.unobserve(e.target);setTimeout(()=>e.target.classList.remove("pre"),i++*110)}})},{threshold:.15});
+  document.querySelectorAll(".rev").forEach(r=>{r.classList.add("pre");pop.observe(r)});
+  requestAnimationFrame(film);
+}
+addEventListener("load",()=>{scrub();hero()});
+</script>
+</body>
+</html>
